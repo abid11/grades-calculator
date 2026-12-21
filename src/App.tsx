@@ -359,6 +359,7 @@ export default function App() {
             selectedSlug={routeState.blogSlug}
             onSelectPost={selectBlogPost}
             onGoToCalculator={() => navigate('home', 'calculator')}
+            onGoToFinalExam={() => navigate('home', 'final-exam')}
           />
         )}
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 import { BLOG_POSTS, type BlogPost } from '../data/blogPosts';
 
@@ -6,6 +6,7 @@ interface BlogViewProps {
   selectedSlug: string | null;
   onSelectPost: (slug: string | null) => void;
   onGoToCalculator: () => void;
+  onGoToFinalExam: () => void;
 }
 
 function ArticleImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
@@ -33,13 +34,86 @@ function ArticleImage({ src, alt, className }: { src: string; alt: string; class
   );
 }
 
-export function BlogView({ selectedSlug, onSelectPost, onGoToCalculator }: BlogViewProps) {
+const INLINE_LINK_REGEX = /\[([^\]]+)\]\((#(?:blog\/[a-z0-9-]+|calculator|final-exam))\)/g;
+
+function renderRichText(
+  text: string,
+  handlers: {
+    onSelectPost: (slug: string) => void;
+    onGoToCalculator: () => void;
+    onGoToFinalExam: () => void;
+  }
+): ReactNode {
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  INLINE_LINK_REGEX.lastIndex = 0;
+
+  while ((match = INLINE_LINK_REGEX.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+
+    const label = match[1];
+    const href = match[2];
+
+    parts.push(
+      <a
+        key={`${match.index}-${href}`}
+        href={href}
+        onClick={(e) => {
+          e.preventDefault();
+          if (href.startsWith('#blog/')) {
+            handlers.onSelectPost(href.slice('#blog/'.length));
+          } else if (href === '#final-exam') {
+            handlers.onGoToFinalExam();
+          } else if (href === '#calculator') {
+            handlers.onGoToCalculator();
+          }
+        }}
+        className="font-medium text-[#1D4ED8] underline decoration-[#1D4ED8]/40 underline-offset-2 transition-colors hover:text-[#1E40AF] hover:decoration-[#1E40AF]"
+      >
+        {label}
+      </a>
+    );
+
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex === 0) return text;
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+export function BlogView({
+  selectedSlug,
+  onSelectPost,
+  onGoToCalculator,
+  onGoToFinalExam,
+}: BlogViewProps) {
   const activePost: BlogPost | undefined = selectedSlug
     ? BLOG_POSTS.find((p) => p.slug === selectedSlug)
     : undefined;
 
   if (activePost) {
-    const related = BLOG_POSTS.filter((p) => p.slug !== activePost.slug).slice(0, 2);
+    const linkHandlers = {
+      onSelectPost: (slug: string) => onSelectPost(slug),
+      onGoToCalculator,
+      onGoToFinalExam,
+    };
+
+    const relatedCandidates = activePost.relatedSlugs?.length
+      ? activePost.relatedSlugs
+          .map((slug) => BLOG_POSTS.find((p) => p.slug === slug))
+          .filter((p): p is BlogPost => Boolean(p && p.slug !== activePost.slug))
+      : [];
+
+    const related =
+      relatedCandidates.length > 0
+        ? relatedCandidates.slice(0, 3)
+        : BLOG_POSTS.filter((p) => p.slug !== activePost.slug).slice(0, 2);
 
     return (
       <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 animate-fade-rise">
@@ -74,6 +148,7 @@ export function BlogView({ selectedSlug, onSelectPost, onGoToCalculator }: BlogV
 
         <div className="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[4/3]">
           <ArticleImage
+            key={activePost.image}
             src={activePost.image}
             alt={activePost.imageAlt}
             className="h-full w-full object-cover"
@@ -89,7 +164,7 @@ export function BlogView({ selectedSlug, onSelectPost, onGoToCalculator }: BlogV
 
               <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-700">
                 {section.paragraphs.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
+                  <p key={i}>{renderRichText(paragraph, linkHandlers)}</p>
                 ))}
               </div>
 
@@ -102,7 +177,7 @@ export function BlogView({ selectedSlug, onSelectPost, onGoToCalculator }: BlogV
               {section.bullets && (
                 <ul className="mt-5 list-disc space-y-2.5 pl-5 text-base leading-relaxed text-slate-700">
                   {section.bullets.map((b, i) => (
-                    <li key={i}>{b}</li>
+                    <li key={i}>{renderRichText(b, linkHandlers)}</li>
                   ))}
                 </ul>
               )}
