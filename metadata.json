@@ -1,0 +1,6 @@
+{
+  "name": "Grades Calculator",
+  "description": "Free online grades calculator and gradebook calculator for students and teachers. Calculate weighted grades, letter grades, 4.0 GPA, and required final exam scores.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
