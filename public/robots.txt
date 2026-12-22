@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://grades-calculator-navy.vercel.app/sitemap.xml
