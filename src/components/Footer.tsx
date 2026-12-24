@@ -14,7 +14,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
             <a
-              href="#home"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('home');
@@ -33,7 +33,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
               <li>
                 <a
-                  href="#calculator"
+                  href="/#calculator"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('home', 'calculator');
@@ -45,7 +45,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#final-exam"
+                  href="/#final-exam"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('home', 'final-exam');
@@ -57,7 +57,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#letter-grade-chart"
+                  href="/#letter-grade-chart"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('home', 'letter-grade-chart');
@@ -69,7 +69,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#faq"
+                  href="/#faq"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('home', 'faq');
@@ -87,7 +87,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
               <li>
                 <a
-                  href="#blog"
+                  href="/blog"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('blog');
@@ -99,7 +99,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#about"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('about');
@@ -111,7 +111,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href="/contact"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('contact');
@@ -129,7 +129,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm text-slate-600">
               <li>
                 <a
-                  href="#privacy"
+                  href="/privacy"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('privacy');
