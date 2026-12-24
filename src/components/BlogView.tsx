@@ -117,14 +117,14 @@ export function BlogView({
 
     return (
       <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20 animate-fade-rise">
-        <button
+        <a
           type="button"
           onClick={() => onSelectPost(null)}
           className="inline-flex min-h-[40px] items-center gap-2 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back to all guides
-        </button>
+        </a>
 
         <header className="mt-8">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
@@ -229,13 +229,13 @@ export function BlogView({
               Plug your assignments or exam weights into our free calculator.
             </p>
           </div>
-          <button
+          <a
             type="button"
             onClick={onGoToCalculator}
             className="min-h-[42px] rounded-lg bg-[#1D4ED8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1E40AF] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Open Calculator
-          </button>
+          </a>
         </div>
 
         {/* Related Guides */}
@@ -245,10 +245,10 @@ export function BlogView({
           </h2>
           <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
             {related.map((post) => (
-              <button
+              <a
                 key={post.slug}
                 type="button"
-                onClick={() => onSelectPost(post.slug)}
+                href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onSelectPost(post.slug); }}
                 className="group text-left rounded-2xl border border-slate-200 bg-white p-5 transition-colors hover:border-slate-300 cursor-pointer"
               >
                 <p className="text-xs text-slate-500">
@@ -257,7 +257,7 @@ export function BlogView({
                 <h3 className="mt-2 font-display text-lg font-semibold leading-snug text-slate-900 group-hover:text-[#1D4ED8] transition-colors">
                   {post.title}
                 </h3>
-              </button>
+              </a>
             ))}
           </div>
         </section>
@@ -279,9 +279,9 @@ export function BlogView({
       <div className="mt-14 grid grid-cols-1 gap-10 md:grid-cols-2">
         {BLOG_POSTS.map((post) => (
           <article key={post.slug} className="group flex flex-col">
-            <button
+            <a
               type="button"
-              onClick={() => onSelectPost(post.slug)}
+              href={`/blog/${post.slug}`} onClick={(e) => { e.preventDefault(); onSelectPost(post.slug); }}
               className="flex h-full flex-col text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1D4ED8] rounded-2xl"
             >
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 aspect-[4/3]">
@@ -311,7 +311,7 @@ export function BlogView({
               <span className="mt-4 text-sm font-medium text-[#1D4ED8] underline-offset-4 group-hover:underline">
                 Read article
               </span>
-            </button>
+            </a>
           </article>
         ))}
       </div>
