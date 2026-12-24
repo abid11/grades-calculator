@@ -60,7 +60,7 @@ function renderRichText(
     parts.push(
       <a
         key={`${match.index}-${href}`}
-        href={href}
+        href={href.startsWith('#blog/') ? `/${href.slice(1)}` : `/${href}`}
         onClick={(e) => {
           e.preventDefault();
           if (href.startsWith('#blog/')) {
