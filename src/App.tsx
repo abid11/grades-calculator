@@ -79,7 +79,7 @@ function loadCookieConsent(): CookieConsentValue {
 }
 
 function parseHash(): { route: PageRoute; blogSlug: string | null } {
-  const hash = window.location.hash.replace(/^#/, '');
+  const hash = window.location.pathname.replace(/^\//, '').replace(/\/$/, '') || window.location.hash.replace(/^#\/?/, '');
   if (hash.startsWith('blog/')) {
     const slug = hash.slice('blog/'.length);
     if (BLOG_POSTS.some((p) => p.slug === slug)) {
@@ -104,7 +104,7 @@ function updateDocumentMeta(title: string, description: string) {
   setMeta('meta[property="og:title"]', title);
   setMeta('meta[property="og:description"]', description);
   setMeta('meta[name="twitter:title"]', title);
-  setMeta('meta[name="twitter:description"]', description);
+  setMeta('meta[name="twitter:description"]', description); const canonicalUrl = window.location.origin + window.location.pathname; let canonical = document.querySelector('link[rel="canonical"]'); if (!canonical) { canonical = document.createElement('link'); canonical.setAttribute('rel', 'canonical'); document.head.appendChild(canonical); } canonical.setAttribute('href', canonicalUrl); setMeta('meta[property="og:url"]', canonicalUrl);
 }
 
 let nextId = 100;
@@ -133,8 +133,8 @@ export default function App() {
     const handleHashChange = () => {
       setRouteState(parseHash());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    if (/^#\/?(blog(\/.*)?|about|contact|privacy|home)$/.test(window.location.hash)) { const p = window.location.hash.replace(/^#\/?/, ''); window.history.replaceState(null, '', p === 'home' ? '/' : '/' + p); } window.addEventListener('popstate', handleHashChange); window.addEventListener('hashchange', handleHashChange); const handleClick = (event: MouseEvent) => { const link = (event.target as HTMLElement).closest('a'); const href = link?.getAttribute('href'); if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !href || !/^\/(blog(\/.*)?|about|contact|privacy)?$/.test(href)) return; event.preventDefault(); if (window.location.pathname !== href) window.history.pushState(null, '', href); setRouteState(parseHash()); window.scrollTo({ top: 0, behavior: 'smooth' }); }; document.addEventListener('click', handleClick);
+    return () => { window.removeEventListener('hashchange', handleHashChange); window.removeEventListener('popstate', handleHashChange); document.removeEventListener('click', handleClick); };
   }, []);
 
   // Sync dynamic document title & meta description for SEO
@@ -173,8 +173,8 @@ export default function App() {
 
   const navigate = (route: PageRoute, hashAnchor?: string) => {
     setRouteState({ route, blogSlug: null });
-    const nextHash = route === 'home' && hashAnchor ? `#${hashAnchor}` : `#${route}`;
-    if (window.location.hash !== nextHash) {
+    const nextHash = route === 'home' && hashAnchor ? `/#${hashAnchor}` : route === 'home' ? '/' : `/${route}`;
+    if (window.location.pathname + window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
 
@@ -192,8 +192,8 @@ export default function App() {
 
   const selectBlogPost = (slug: string | null) => {
     setRouteState({ route: 'blog', blogSlug: slug });
-    const nextHash = slug ? `#blog/${slug}` : '#blog';
-    if (window.location.hash !== nextHash) {
+    const nextHash = slug ? `/blog/${slug}` : '/blog';
+    if (window.location.pathname + window.location.hash !== nextHash) {
       window.history.pushState(null, '', nextHash);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
