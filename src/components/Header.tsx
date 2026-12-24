@@ -42,7 +42,7 @@ export function Header({ currentRoute, onNavigate, onLoadSample }: HeaderProps) 
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-element brand wordmark */}
         <a
-          href="#home"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('home');
@@ -59,7 +59,7 @@ export function Header({ currentRoute, onNavigate, onLoadSample }: HeaderProps) 
             return (
               <a
                 key={item.route}
-                href={`#${item.route}`}
+                href={item.route === 'home' ? '/' : `/${item.route}`}
                 onClick={(e) => {
                   e.preventDefault();
                   handleLinkClick(item.route);
@@ -113,7 +113,7 @@ export function Header({ currentRoute, onNavigate, onLoadSample }: HeaderProps) 
               return (
                 <a
                   key={item.route}
-                  href={`#${item.route}`}
+                  href={item.route === 'home' ? '/' : `/${item.route}`}
                   onClick={(e) => {
                     e.preventDefault();
                     handleLinkClick(item.route);
